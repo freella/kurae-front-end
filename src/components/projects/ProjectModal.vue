@@ -105,7 +105,7 @@ onUnmounted(() => {
             </div>
             <button
               ref="closeButton"
-              class="modal-close flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-navy/50 bg-petrol/40 text-ice/75 transition-colors hover:border-sky-electric hover:bg-petrol hover:text-cyan-vibrant focus-visible:outline-2 focus-visible:outline-offset-2"
+              class="modal-close flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-navy/50 bg-petrol/40 text-ice/80 transition-colors hover:border-sky-electric hover:bg-petrol hover:text-cyan-vibrant focus-visible:outline-2 focus-visible:outline-offset-2"
               type="button"
               aria-label="Fechar detalhes do projeto"
               @click="emit('close')"
@@ -169,10 +169,10 @@ onUnmounted(() => {
             </ul>
           </section>
 
-          <footer class="relative z-1 border-t border-navy/40 pt-6">
+          <footer class="relative z-1 flex flex-col gap-5 border-t border-navy/40 pt-6">
             <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <span
-                class="shrink-0 text-[11px] font-semibold tracking-wider text-ice/55 uppercase"
+                class="shrink-0 text-xs font-semibold tracking-wide text-ice/65"
               >
                 Stack
               </span>
@@ -183,11 +183,24 @@ onUnmounted(() => {
                 <li
                   v-for="tech in project.stack"
                   :key="tech"
-                  class="rounded border border-navy/50 bg-petrol/40 px-2.5 py-1 text-xs text-ice/80"
+                  class="rounded border border-navy/50 bg-petrol/40 px-2.5 py-1 text-xs text-ice/85"
                 >
                   {{ tech }}
                 </li>
               </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+              <p class="text-xs text-ice/70">
+                Quer avaliar uma solução semelhante para a sua operação?
+              </p>
+              <a
+                href="#contato"
+                class="inline-flex min-h-11 items-center justify-center rounded-xl bg-cyan-vibrant px-5 font-sans text-xs font-semibold text-deep-blue transition-colors hover:bg-cyan-neon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-neon"
+                @click="emit('close')"
+              >
+                Solicitar diagnóstico
+              </a>
             </div>
           </footer>
         </div>

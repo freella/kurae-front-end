@@ -12,11 +12,12 @@ defineEmits<{
 </script>
 
 <template>
-  <article class="h-[164px] w-[156px] shrink-0 snap-start" role="listitem">
+  <article class="flex h-full w-full" role="listitem">
     <button
-      class="project-card group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-navy/50 bg-gradient-to-br from-graphite to-deep-blue p-0 text-left font-sans text-ice transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+      type="button"
+      class="project-card group relative flex min-h-[272px] w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-navy/55 bg-gradient-to-br from-graphite to-deep-blue p-0 text-left font-sans text-ice transition-[transform,border-color] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
       :style="{ '--accent': project.accentColor || 'var(--color-cyan-vibrant)' }"
-      :aria-label="`Ver detalhes: ${project.name}`"
+      :aria-label="`Ver detalhes do projeto ${project.name}`"
       @click="$emit('open', project)"
     >
       <img
@@ -27,58 +28,60 @@ defineEmits<{
         aria-hidden="true"
       />
       <GoldenSpiral
-        class="pointer-events-none absolute -right-10 -bottom-10 z-1 shrink-0"
-        :size="160"
+        class="pointer-events-none absolute -right-12 -bottom-12 z-1 shrink-0"
+        :size="220"
         :color="project.accentColor || '#16defd'"
-        :opacity="0.15"
+        :opacity="0.12"
       />
 
-      <div class="relative z-2 flex h-full flex-col px-3 py-3.5">
-        <div class="mb-auto flex items-center justify-between">
+      <div class="relative z-2 flex h-full w-full flex-col p-6">
+        <div class="mb-6 flex items-center justify-between gap-3">
           <span
-            class="card-tag rounded px-1.5 py-0.5 text-[9px] font-medium tracking-wider uppercase"
+            class="card-tag rounded-md px-2.5 py-1 text-xs font-semibold tracking-wide"
           >
             {{ project.tag }}
           </span>
-          <span class="text-[10px] text-ice/45">{{ project.year }}</span>
+          <span class="font-mono text-xs text-ice/60">{{ project.year }}</span>
         </div>
 
-        <div class="mt-auto mb-3">
-          <h3 class="mb-1.5 font-display text-[21px] font-bold leading-[1.1] text-ice">
+        <div class="mb-6">
+          <h3 class="mb-2.5 font-display text-2xl font-bold leading-tight text-white">
             {{ project.name }}
           </h3>
-          <p class="line-clamp-3 text-[11px] leading-[1.4] text-ice/70">
+          <p class="font-sans text-sm leading-relaxed text-ice/80">
             {{ project.shortDesc }}
           </p>
         </div>
 
-        <div class="flex items-center justify-between gap-1.5">
+        <div
+          class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4"
+        >
           <ul
-            class="card-stack flex min-w-0 gap-1 overflow-hidden p-0 list-none"
+            class="card-stack m-0 flex min-w-0 flex-wrap gap-1.5 list-none p-0"
             aria-label="Tecnologias"
           >
             <li
               v-for="tech in project.stack.slice(0, 3)"
               :key="tech"
-              class="truncate text-[9px] text-ice/50"
+              class="text-xs text-ice/65"
             >
               {{ tech }}
             </li>
-            <li v-if="project.stack.length > 3" class="truncate text-[9px] text-ice/50">
+            <li v-if="project.stack.length > 3" class="text-xs text-ice/65">
               +{{ project.stack.length - 3 }}
             </li>
           </ul>
           <span
-            class="card-cta shrink-0 text-[10px] font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+            class="card-cta shrink-0 text-xs font-semibold underline-offset-4 group-hover:underline"
             aria-hidden="true"
           >
-            Ver projeto
+            Ver detalhes
           </span>
         </div>
       </div>
 
       <span
-        class="card-accent-line absolute bottom-0 left-0 z-3 h-0.5 w-0 transition-all duration-300 group-hover:w-full group-focus-visible:w-full"
+        class="card-accent-line absolute bottom-0 left-0 z-3 h-0.5 w-0 transition-[width] duration-300 group-hover:w-full group-focus-visible:w-full"
         aria-hidden="true"
       />
     </button>
@@ -112,15 +115,14 @@ defineEmits<{
 }
 
 .card-stack li + li::before {
-  margin-right: 4px;
-  color: rgba(238, 247, 250, 0.25);
-  content: '·';
+  margin-right: 6px;
+  color: rgba(238, 247, 250, 0.3);
+  content: '/';
 }
 
 @media (prefers-reduced-motion: reduce) {
   .project-card,
-  .card-accent-line,
-  .card-cta {
+  .card-accent-line {
     transition: none;
   }
 }

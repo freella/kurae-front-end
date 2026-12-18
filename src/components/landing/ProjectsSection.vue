@@ -19,58 +19,38 @@ function closeModal() {
 <template>
   <section
     id="projetos"
-    class="w-full overflow-hidden border-t border-navy/30 bg-deep-blue py-14 sm:py-20"
+    class="w-full overflow-hidden border-b border-white/10 bg-deep-blue py-20 sm:py-24"
     aria-labelledby="projects-heading"
   >
-    <header class="mx-auto mb-8 max-w-7xl px-4 sm:mb-9 sm:px-6 lg:px-8">
-      <div class="max-w-xl">
-        <span
-          class="mb-3 inline-block font-sans text-sm font-semibold tracking-wide text-cyan-vibrant uppercase"
-        >
-          Portfólio
-        </span>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <header class="mb-12 max-w-2xl">
         <h2
           id="projects-heading"
-          class="mb-3.5 font-display text-4xl font-bold leading-[1.08] text-ice sm:text-5xl"
+          class="mb-3 font-display text-3xl font-bold leading-[1.1] text-white sm:text-4xl"
         >
-          Projetos
+          Portfólio de Produtos &amp; Cases
         </h2>
         <p class="font-sans text-base leading-relaxed text-ice/75">
-          Do licenciamento público ao mercado de carbono — sistemas que resolvem
-          problemas reais com arquitetura pensada para crescer.
+          Do licenciamento público em saúde à gestão de projetos
+          governamentais — sistemas que resolvem problemas reais com arquitetura
+          pensada para crescer.
         </p>
-      </div>
-    </header>
+      </header>
 
-    <v-slide-group
-      class="projects-carousel mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-      role="region"
-      aria-label="Navegar entre projetos"
-      show-arrows="desktop"
-      :scroll-distance="176"
-      scroll-snap="start"
-      :mobile-breakpoint="768"
-    >
-      <ProjectCard
-        v-for="project in projects"
-        :key="project.slug"
-        :project="project"
-        @open="openModal"
-      />
-    </v-slide-group>
+      <div
+        class="grid grid-cols-1 gap-6 md:grid-cols-2"
+        role="list"
+        aria-label="Projetos da Kurae Solutions"
+      >
+        <ProjectCard
+          v-for="project in projects"
+          :key="project.slug"
+          :project="project"
+          @open="openModal"
+        />
+      </div>
+    </div>
 
     <ProjectModal :project="activeProject" @close="closeModal" />
   </section>
 </template>
-
-<style scoped>
-.projects-carousel :deep(.v-slide-group__content) {
-  gap: 20px;
-  padding: 4px 0 12px;
-}
-
-.projects-carousel :deep(.v-slide-group__prev),
-.projects-carousel :deep(.v-slide-group__next) {
-  color: var(--color-cyan-vibrant);
-}
-</style>

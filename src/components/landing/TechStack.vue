@@ -34,33 +34,31 @@ const technologies = [
 <template>
   <section
     id="tecnologias"
-    class="mx-auto max-w-7xl border-t border-navy/30 px-4 py-20 sm:px-6 lg:px-8"
+    class="border-b border-white/10 bg-deep-blue py-20 sm:py-24"
     aria-labelledby="tech-stack-title"
   >
-    <div class="mb-8">
-      <span
-        class="mb-3 inline-block font-sans text-sm font-semibold tracking-wide text-cyan-vibrant uppercase"
-      >
-        Tecnologias
-      </span>
-      <h2
-        id="tech-stack-title"
-        class="mb-3 font-display text-2xl font-bold text-ice sm:text-4xl"
-      >
-        Ferramentas que usamos
-      </h2>
-      <p class="max-w-[580px] font-sans leading-relaxed text-ice/75">
-        Uma seleção das tecnologias presentes no nosso stack.
-      </p>
-      <button
-        class="motion-toggle mt-4 cursor-pointer rounded-lg border border-navy bg-graphite/90 px-3.5 py-2 font-sans text-sm font-medium text-ice transition-colors hover:border-sky-electric hover:text-cyan-vibrant focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cyan-neon"
-        type="button"
-        :aria-pressed="isPaused"
-        @click="isPaused = !isPaused"
-      >
-        {{ isPaused ? 'Retomar rolagem' : 'Pausar rolagem' }}
-      </button>
-    </div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2
+            id="tech-stack-title"
+            class="mb-2.5 font-display text-3xl font-bold text-white sm:text-4xl"
+          >
+            Tecnologias que sustentam nossas entregas
+          </h2>
+          <p class="max-w-[580px] font-sans text-base leading-relaxed text-ice/75">
+            Stack aberta, madura e auditável para aplicações web, dados e IA.
+          </p>
+        </div>
+        <button
+          class="motion-toggle min-h-10 shrink-0 cursor-pointer rounded-lg border border-navy bg-graphite/90 px-4 py-2 font-sans text-xs font-medium text-ice transition-colors hover:border-sky-electric hover:text-cyan-vibrant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-neon"
+          type="button"
+          :aria-pressed="isPaused"
+          @click="isPaused = !isPaused"
+        >
+          {{ isPaused ? 'Retomar rolagem' : 'Pausar rolagem' }}
+        </button>
+      </div>
 
     <div
       class="tech-carousel"
@@ -124,6 +122,7 @@ const technologies = [
           </li>
         </ul>
       </div>
+    </div>
     </div>
   </section>
 </template>

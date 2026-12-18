@@ -3,6 +3,7 @@ import api from './api'
 interface LeadPayload {
   name: string
   email: string
+  topic?: string
 }
 
 export const leadService = {

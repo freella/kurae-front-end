@@ -48,37 +48,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'guarani',
-    type: 'conceptual',
-    tag: 'Produto próprio',
-    name: 'Guarani',
-    shortDesc: 'Marketplace de crédito de carbono com auditoria integrada',
-    year: '2026',
-    stack: ['Vue.js', 'Django REST', 'PostgreSQL'],
-    cover: null,
-    accentColor: '#5dfced',
-    sections: [
-      {
-        title: 'O problema',
-        body: 'O mercado voluntário de carbono no Brasil é fragmentado, sem rastreabilidade e dominado por intermediários opacos. Empresas que querem compensar emissões não têm onde comprar com confiança.',
-      },
-      {
-        title: 'A solução',
-        body: 'A Guarani conecta vendedores de crédito de carbono (produtores florestais, projetos de energia limpa) com empresas compradoras dentro de uma plataforma que audita e certifica cada crédito negociado.',
-      },
-      {
-        title: 'Modelo de negócio',
-        body: 'Três fontes de receita: implementação (onboarding pago), monitoramento recorrente dos vendedores e taxa percentual sobre cada transação. Receita desde o primeiro cliente, crescimento com o volume.',
-      },
-    ],
-    results: [
-      'Três fontes de receita independentes',
-      'Monitoramento ativo de créditos certificados',
-      'Receita recorrente via contratos de auditoria',
-      'Escalável sem infraestrutura própria dos vendedores',
-    ],
-  },
-  {
     slug: 'projectgov',
     type: 'conceptual',
     tag: 'Conceitual',
