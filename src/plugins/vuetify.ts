@@ -10,7 +10,7 @@ import '@mdi/font/css/materialdesignicons.css'
  * Paleta oficial Kurae — espelho do bloco @theme em src/assets/main.css.
  * O Vuetify só aceita hex (não aceita var()), então qualquer alteração de cor
  * deve ser feita nos dois arquivos.
- * A tipografia (Surgena / Sora) é aplicada em main.css, não aqui.
+ * A tipografia (Outfit / Sora) é aplicada em main.css, não aqui.
  */
 const palette = {
   // Destaque / logo
