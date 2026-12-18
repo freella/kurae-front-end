@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { Analytics } from '@vercel/analytics/vue'
-import GlobalSnackbar from '@/components/global/GlobalSnackbar.vue'
+import CookieConsent from '@/components/global/CookieConsent.vue'
 import GlobalLoader from '@/components/global/GlobalLoader.vue'
+import GlobalSnackbar from '@/components/global/GlobalSnackbar.vue'
+import KuraAiFloatingWidget from '@/components/global/KuraAiFloatingWidget.vue'
+import KuraePreloader from '@/components/global/KuraePreloader.vue'
+import { useConsent } from '@/composables/useConsent'
 import { useErrorStore } from '@/store/error.store'
 
 const errorStore = useErrorStore()
+const { analyticsAllowed } = useConsent()
 
 function reloadPage() {
   window.location.reload()
@@ -46,10 +51,13 @@ function reloadPage() {
 
   <template v-else>
     <v-app>
+      <KuraePreloader />
       <router-view />
       <GlobalSnackbar />
       <GlobalLoader />
+      <KuraAiFloatingWidget />
+      <CookieConsent />
     </v-app>
   </template>
-  <Analytics />
+  <Analytics v-if="analyticsAllowed" />
 </template>
