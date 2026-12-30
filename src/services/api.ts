@@ -5,10 +5,14 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios'
 
-import { useAuthStore } from '@/store/auth.store'
 import { useLoaderStore } from '@/store/loader.store'
 import { logger } from '@/services/logger'
 
+/**
+ * Cliente HTTP mantido provisoriamente apenas para o envio do formulário de contato
+ * (`lead.service.ts`) até a conclusão da KSS-53 (integração externa do formulário).
+ * Autenticação e interceptors do backend Django foram removidos na KSS-94.
+ */
 const api: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL as string,
   timeout: 10000,
@@ -19,14 +23,9 @@ const api: AxiosInstance = axios.create({
  */
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const auth = useAuthStore()
     const loader = useLoaderStore()
 
     loader.show()
-
-    if (auth.accessToken) {
-      config.headers.Authorization = `Bearer ${auth.accessToken}`
-    }
 
     logger.debug('API REQUEST', {
       method: config.method,
@@ -69,7 +68,6 @@ api.interceptors.response.use(
 
   (error: AxiosError) => {
     const loader = useLoaderStore()
-    const auth = useAuthStore()
 
     loader.hide()
 
@@ -79,17 +77,6 @@ api.interceptors.response.use(
       data: error.response?.data,
     })
 
-    /**
-     * Token expirado ou inválido
-     */
-    if (error.response?.status === 401) {
-      logger.warn('Unauthorized - logout triggered')
-      auth.logout()
-    }
-
-    /**
-     * Erro de servidor
-     */
     if (error.response?.status === 500) {
       logger.error('Server error', error.response.data)
     }
